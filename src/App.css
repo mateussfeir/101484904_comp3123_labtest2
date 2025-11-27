@@ -1,0 +1,233 @@
+:root {
+  --panel-bg: rgba(15, 23, 42, 0.85);
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --accent: #38bdf8;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 2.5rem clamp(1rem, 3vw, 4rem) 3rem;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #0f172a 100%);
+  color: #f8fafc;
+}
+
+.app__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.25rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.subtitle {
+  max-width: 52rem;
+  color: #cbd5f5;
+  line-height: 1.6;
+}
+
+.search-bar {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 0.9rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  color: #f8fafc;
+  outline: none;
+}
+
+.search-bar input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.search-bar button {
+  border-radius: 999px;
+  border: none;
+  padding: 0 1.75rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.search-bar button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.app__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: 0 25px 60px rgba(2, 6, 23, 0.5);
+}
+
+.weather-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.weather-card__header button {
+  border-radius: 999px;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.weather-card__hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2rem 0 1.5rem;
+}
+
+.weather-card__temp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.temperature {
+  font-size: clamp(3rem, 7vw, 5.25rem);
+  font-weight: 600;
+}
+
+.description {
+  color: #cbd5f5;
+  text-transform: capitalize;
+}
+
+.weather-card__icon {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(8, 145, 178, 0.3));
+}
+
+.weather-card__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  list-style: none;
+  gap: 1rem;
+}
+
+.weather-card__stats li {
+  background: rgba(15, 23, 42, 0.65);
+  border-radius: 18px;
+  padding: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.weather-card__stats span {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.weather-card__stats strong {
+  font-size: 1.35rem;
+}
+
+.warning {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  background: rgba(248, 250, 252, 0.08);
+  color: #fbbf24;
+  font-size: 0.95rem;
+}
+
+.forecast header {
+  margin-bottom: 1rem;
+}
+
+.forecast__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.forecast__item {
+  border-radius: 20px;
+  padding: 1rem 0.75rem;
+  background: rgba(15, 23, 42, 0.65);
+  text-align: center;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.forecast__day {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.forecast__description {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  min-height: 40px;
+}
+
+.forecast__temp {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  text-align: center;
+}
+
+.error-banner {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: rgba(251, 191, 36, 0.2);
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.meta {
+  color: #94a3b8;
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 768px) {
+  .app__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .search-bar {
+    max-width: 420px;
+  }
+}
